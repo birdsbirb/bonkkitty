@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐱 BONK CATS + GETO EDIT 🐱</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --purple: #7c3aed;
+    --purple-light: #c084fc;
+    --purple-glow: rgba(139,92,246,.5);
+    --pink: #ff6b9d;
+    --bg: #0a0a14;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ctext y='30' font-size='30'%3E🔨%3C/text%3E%3C/svg%3E") 4 30, auto;
+  }
+
+  /* BG */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(139,92,246,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .bg-glow {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(139,92,246,.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* floating particles */
+  .particle {
+    position: fixed; z-index: 1; pointer-events: none;
+    font-size: .9rem; opacity: .25;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: .25; }
+    90%  { opacity: .15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 30px 20px 6px;
+  }
+  h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #e2d4ff;
+    text-shadow: 0 0 30px var(--purple-glow), 0 0 70px rgba(139,92,246,.3);
+    letter-spacing: 3px;
+    animation: titlePulse 3s ease-in-out infinite;
+  }
+  @keyframes titlePulse {
+    0%,100% { text-shadow: 0 0 30px var(--purple-glow), 0 0 70px rgba(139,92,246,.3); }
+    50%      { text-shadow: 0 0 50px var(--purple-glow), 0 0 100px rgba(139,92,246,.5); }
+  }
+  .subtitle {
+    color: #9370cc; font-size: .8rem; margin-top: 6px;
+    letter-spacing: 4px; text-transform: uppercase;
+  }
+
+  /* CAT GRID */
+  .cat-grid {
+    position: relative; z-index: 10;
+    display: flex; flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 14px 24px;
+    max-width: 900px; margin: 0 auto;
+  }
+
+  .cat-wrap {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 5px;
+  }
+
+  .cat {
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Ctext y='30' font-size='30'%3E🔨%3C/text%3E%3C/svg%3E") 4 30, pointer;
+    user-select: none;
+    display: inline-block;
+    transform-origin: bottom center;
+    transition: transform .12s cubic-bezier(.34,1.8,.64,1);
+    filter: drop-shadow(0 4px 14px var(--purple-glow));
+  }
+  .cat:hover { transform: scale(1.2) rotate(-6deg); }
+  .cat.bonk  { animation: bonkAnim .45s cubic-bezier(.36,.07,.19,.97) forwards; }
+
+  @keyframes bonkAnim {
+    0%   { transform: scale(1) rotate(0deg); }
+    15%  { transform: scale(.5,.7) rotate(-10deg) translateY(12px); }
+    35%  { transform: scale(1.35,.65) rotate(6deg) translateY(16px); }
+    55%  { transform: scale(.75,1.25) rotate(-4deg) translateY(-6px); }
+    75%  { transform: scale(1.12,.88) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .bonk-text {
+    position: absolute; top: -32px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem; color: var(--pink);
+    text-shadow: 0 0 12px var(--pink);
+    pointer-events: none; white-space: nowrap; z-index: 99;
+    animation: floatUp .75s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0%   { opacity:1; transform: translateX(-50%) scale(1.3) translateY(0); }
+    100% { opacity:0; transform: translateX(-50%) scale(.7) translateY(-44px); }
+  }
+
+  .bonk-count {
+    font-size: .65rem; color: var(--purple);
+    font-weight: 900; letter-spacing: 1px;
+    min-height: 14px; text-align: center;
+  }
+
+  .star-burst {
+    position: absolute; pointer-events: none;
+    font-size: 1.1rem;
+    animation: starFly .65s ease-out forwards;
+    z-index: 100; left: 50%; top: 50%;
+  }
+  @keyframes starFly {
+    0%   { opacity:1; transform: translate(-50%,-50%) translate(0,0) scale(1.3); }
+    100% { opacity:0; transform: translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(0); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    position: relative; z-index: 10;
+    text-align: center; margin: 8px 0 12px;
+    color: #5b21b6; font-size: .7rem;
+    letter-spacing: 8px; text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    display: inline-block; width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, #5b21b6);
+    vertical-align: middle; margin: 0 12px;
+  }
+  .divider::after { background: linear-gradient(90deg, #5b21b6, transparent); }
+
+  /* VIDEO SECTION */
+  .video-section {
+    position: relative; z-index: 10;
+    display: flex; justify-content: center;
+    padding: 0 20px 30px;
+  }
+
+  .video-outer {
+    width: 100%; max-width: 560px;
+  }
+
+  .video-container {
+    position: relative; width: 100%;
+    border-radius: 18px; overflow: hidden;
+    border: 2px solid rgba(139,92,246,.55);
+    box-shadow: 0 0 50px rgba(139,92,246,.45), 0 0 100px rgba(139,92,246,.15);
+    background: #000;
+    aspect-ratio: 16/9;
+  }
+
+  .video-label {
+    position: absolute; top: 10px; left: 12px; z-index: 30;
+    background: rgba(0,0,0,.75); color: var(--purple-light);
+    font-size: .65rem; font-weight: 900;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 20px;
+    border: 1px solid rgba(139,92,246,.45);
+    transition: all .3s;
+  }
+
+  #warningBadge {
+    position: absolute; bottom: 10px; right: 12px; z-index: 30;
+    background: rgba(0,0,0,.8); color: var(--pink);
+    font-size: .62rem; font-weight: 900;
+    padding: 4px 10px; border-radius: 20px;
+    border: 1px solid rgba(255,107,157,.4);
+    display: none;
+    animation: badgePulse .9s infinite;
+  }
+  @keyframes badgePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.95)} }
+
+  #ytFrame {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: none; z-index: 10;
+  }
+
+  /* progress bar */
+  #progressBar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    width: 0%; transition: width .5s linear;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* VIDEO INFO */
+  .video-info {
+    margin-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4px;
+  }
+  .video-info .vi-label {
+    font-size: .7rem; color: #5b21b6;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .video-info .vi-hint {
+    font-size: .65rem; color: #3d1a6e;
+    font-style: italic;
+  }
+
+  /* RICKROLL OVERLAY */
+  #rrOverlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,.95);
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px;
+    animation: overlayIn .4s ease-out;
+  }
+  @keyframes overlayIn {
+    from { opacity:0; transform: scale(1.05); }
+    to   { opacity:1; transform: scale(1); }
+  }
+  #rrOverlay.show { display: flex; }
+
+  .rr-emoji-row {
+    font-size: 2.5rem;
+    animation: bounceRow .5s ease-in-out infinite alternate;
+  }
+  @keyframes bounceRow { from{transform:translateY(0)} to{transform:translateY(-8px)} }
+
+  .rr-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--pink);
+    text-shadow: 0 0 30px var(--pink), 0 0 60px rgba(255,107,157,.4);
+    text-align: center;
+    animation: shakeIt .2s infinite;
+  }
+  @keyframes shakeIt { 0%,100%{transform:rotate(-2.5deg)} 50%{transform:rotate(2.5deg)} }
+
+  .rr-sub {
+    color: #9370cc; font-size: .8rem;
+    letter-spacing: 2px; text-transform: uppercase; text-align: center;
+    max-width: 400px;
+  }
+
+  .rr-video-wrap {
+    width: min(560px, 92vw);
+    aspect-ratio: 16/9;
+    border-radius: 14px; overflow: hidden;
+    border: 3px solid var(--pink);
+    box-shadow: 0 0 60px var(--pink), 0 0 120px rgba(255,107,157,.3);
+  }
+  .rr-video-wrap iframe {
+    width: 100%; height: 100%; border: none;
+  }
+
+  #closeRR {
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: white; border: none;
+    padding: 12px 32px; border-radius: 40px;
+    font-family: 'Permanent Marker', cursive; font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(124,58,237,.7);
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: 1px;
+  }
+  #closeRR:hover { transform: scale(1.08); box-shadow: 0 0 40px rgba(124,58,237,.9); }
+
+  /* TOTAL BONKS */
+  .total-bonks {
+    position: fixed; bottom: 18px; right: 18px; z-index: 999;
+    background: rgba(10,10,20,.88);
+    border: 1px solid rgba(139,92,246,.5);
+    border-radius: 16px; padding: 10px 18px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(139,92,246,.3);
+  }
+  .total-bonks .num {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem; color: var(--purple-light);
+    text-shadow: 0 0 15px var(--purple-glow);
+    display: block;
+    transition: transform .15s;
+  }
+  .total-bonks .num.bump { animation: numBump .2s ease-out; }
+  @keyframes numBump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+  .total-bonks .lbl { font-size: .58rem; color: var(--purple); letter-spacing: 3px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- floating particles -->
+<script>
+  const PTCLS = ['✨','💫','⭐','🌟','💜','🐱'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = PTCLS[Math.floor(Math.random()*PTCLS.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (12 + Math.random()*20) + 's';
+    p.style.animationDelay = -(Math.random()*25) + 's';
+    p.style.fontSize = (.6 + Math.random()*.7) + 'rem';
+    document.body.appendChild(p);
+  }
+</script>
+
+<header>
+  <h1>🐱 BONK THE CATS 🐱</h1>
+  <p class="subtitle">hammer time — click them</p>
+</header>
+
+<div class="cat-grid" id="catGrid"></div>
+
+<div class="divider">geto suguru edit</div>
+
+<div class="video-section">
+  <div class="video-outer">
+    <div class="video-container" id="videoBox">
+      <div class="video-label" id="videoLabel">🎬 GETO SUGURU EDIT</div>
+      <div id="warningBadge">⚠ something's coming...</div>
+      <iframe
+        id="ytFrame"
+        src="https://www.youtube.com/embed/xAc20B0KVpg?enablejsapi=1&autoplay=0&rel=0&modestbranding=1"
+        allow="autoplay; encrypted-media; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div id="progressBar"></div>
+    <div class="video-info">
+      <span class="vi-label" id="viStatus">▶ press play to start</span>
+      <span class="vi-hint" id="viHint">rickroll incoming at midpoint 👀</span>
+    </div>
+  </div>
+</div>
+
+<div class="total-bonks">
+  <span class="num" id="totalNum">0</span>
+  <span class="lbl">total bonks</span>
+</div>
+
+<!-- RICKROLL OVERLAY -->
+<div id="rrOverlay">
+  <div class="rr-emoji-row">😂🎵💀🎵😂</div>
+  <div class="rr-title">LMAOOO GOT YOU</div>
+  <div class="rr-sub">you actually thought it was just a geto edit 💀</div>
+  <div class="rr-video-wrap">
+    <iframe
+      id="rrFrame"
+      src=""
+      allow="autoplay; encrypted-media; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <button id="closeRR">ok ok i get it 😭</button>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// CATS
+// ─────────────────────────────────────────────
+const CATS      = ['🐱','😺','😸','😹','😻','🙀','😾','😿','🐈','🐾'];
+const BONKS     = ['BONK!','POW!','BAM!','WHAP!','SMACK!','OOF!','BOING!','SPLAT!','WHAM!','ZAP!'];
+const STARS_ARR = ['⭐','✨','💫','🌟','💥','🔥'];
+const grid      = document.getElementById('catGrid');
+const totalEl   = document.getElementById('totalNum');
+let   totalBonks = 0;
+const counts     = {};
+
+for (let i = 0; i < 14; i++) {
+  const wrap    = document.createElement('div');
+  wrap.className = 'cat-wrap';
+  const el      = document.createElement('div');
+  el.className  = 'cat';
+  el.textContent = CATS[i % CATS.length];
+  el.dataset.id  = i;
+  counts[i]      = 0;
+  const countEl  = document.createElement('div');
+  countEl.className = 'bonk-count';
+  countEl.id    = 'cnt-' + i;
+  el.addEventListener('click', e => bonkCat(el, i, countEl));
+  wrap.appendChild(el);
+  wrap.appendChild(countEl);
+  grid.appendChild(wrap);
+}
+
+function bonkCat(el, id, countEl) {
+  el.classList.remove('bonk');
+  void el.offsetWidth;
+  el.classList.add('bonk');
+  el.addEventListener('animationend', () => el.classList.remove('bonk'), { once: true });
+
+  const txt = document.createElement('div');
+  txt.className  = 'bonk-text';
+  txt.textContent = BONKS[Math.floor(Math.random() * BONKS.length)];
+  el.parentElement.appendChild(txt);
+  txt.addEventListener('animationend', () => txt.remove());
+
+  for (let s = 0; s < 6; s++) {
+    const star = document.createElement('div');
+    star.className = 'star-burst';
+    star.textContent = STARS_ARR[Math.floor(Math.random() * STARS_ARR.length)];
+    const angle = (s / 6) * Math.PI * 2;
+    const dist  = 38 + Math.random() * 35;
+    star.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    star.style.setProperty('--ty', Math.sin(angle) * dist - 15 + 'px');
+    el.parentElement.appendChild(star);
+    star.addEventListener('animationend', () => star.remove());
+  }
+
+  counts[id]++;
+  totalBonks++;
+  countEl.textContent = counts[id] + ' bonks';
+
+  const numEl = document.getElementById('totalNum');
+  numEl.textContent = totalBonks;
+  numEl.classList.remove('bump');
+  void numEl.offsetWidth;
+  numEl.classList.add('bump');
+}
+
+// ─────────────────────────────────────────────
+// YOUTUBE IFRAME API + RICKROLL
+// ─────────────────────────────────────────────
+let rrDone      = false;
+let getoPlayer  = null;
+let pollTimer   = null;
+const warnBadge = document.getElementById('warningBadge');
+const progressBar = document.getElementById('progressBar');
+const viStatus  = document.getElementById('viStatus');
+const viHint    = document.getElementById('viHint');
+const videoLabel = document.getElementById('videoLabel');
+
+// Load YouTube IFrame API
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = function() {
+  getoPlayer = new YT.Player('ytFrame', {
+    events: {
+      onStateChange: onPlayerStateChange
+    }
+  });
+};
+
+function onPlayerStateChange(event) {
+  // 1 = playing
+  if (event.data === YT.PlayerState.PLAYING) {
+    viStatus.textContent = '▶ playing...';
+    startPolling();
+  } else {
+    clearInterval(pollTimer);
+    if (event.data === YT.PlayerState.PAUSED) viStatus.textContent = '⏸ paused';
+  }
+}
+
+function startPolling() {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => {
+    if (!getoPlayer || rrDone) return;
+    const cur  = getoPlayer.getCurrentTime();
+    const dur  = getoPlayer.getDuration();
+    if (!dur || dur === 0) return;
+
+    const pct = cur / dur;
+    progressBar.style.width = (pct * 100) + '%';
+    viStatus.textContent = `▶ ${fmt(cur)} / ${fmt(dur)}`;
+
+    // warn at 40%
+    if (pct >= 0.40 && pct < 0.50) {
+      warnBadge.style.display = 'block';
+      viHint.textContent = '👀 getting closer...';
+    }
+
+    // RICKROLL at 50%
+    if (pct >= 0.50) {
+      triggerRickroll();
+    }
+  }, 500);
+}
+
+function fmt(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function triggerRickroll() {
+  if (rrDone) return;
+  rrDone = true;
+  clearInterval(pollTimer);
+  warnBadge.style.display = 'none';
+
+  // pause geto
+  if (getoPlayer) getoPlayer.pauseVideo();
+
+  // launch rickroll overlay
+  const overlay = document.getElementById('rrOverlay');
+  const rrFrame = document.getElementById('rrFrame');
+  // autoplay=1 so it plays immediately on overlay open
+  rrFrame.src = 'https://www.youtube.com/embed/QDia3e12czc?autoplay=1&rel=0';
+  overlay.classList.add('show');
+}
+
+document.getElementById('closeRR').addEventListener('click', () => {
+  document.getElementById('rrOverlay').classList.remove('show');
+  document.getElementById('rrFrame').src = '';
+  viStatus.textContent = '✓ you survived the rickroll';
+  viHint.textContent   = 'keep bonking the cats 🐱';
+  progressBar.style.background = 'linear-gradient(90deg, #22c55e, #16a34a)';
+});
+</script>
+</body>
+</html>
